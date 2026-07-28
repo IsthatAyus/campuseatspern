@@ -1,10 +1,5 @@
--- Seed demo users with passwords
--- Password for all users: password123
--- Hash generated: $2b$10$h0.aNL1wWT9CNqjvsjeou.toXoGTQDKoYyUXAfYV8FD6JxeDWI0AS
 INSERT INTO users (full_name, email, password_hash, role, balance)
 VALUES
-  ('Aarav Sharma', 'aarav@example.com', '$2b$10$h0.aNL1wWT9CNqjvsjeou.toXoGTQDKoYyUXAfYV8FD6JxeDWI0AS', 'student', 500.00),
-  ('Maya Patel', 'maya@example.com', '$2b$10$h0.aNL1wWT9CNqjvsjeou.toXoGTQDKoYyUXAfYV8FD6JxeDWI0AS', 'student', 750.00),
   ('Admin User', 'admin@campuseats.local', '$2b$10$h0.aNL1wWT9CNqjvsjeou.toXoGTQDKoYyUXAfYV8FD6JxeDWI0AS', 'admin', 1000.00),
   ('Canteen Manager', 'canteen@campuseats.local', '$2b$10$h0.aNL1wWT9CNqjvsjeou.toXoGTQDKoYyUXAfYV8FD6JxeDWI0AS', 'canteen', 0.00)
 ON CONFLICT (email) DO NOTHING;
@@ -23,8 +18,6 @@ JOIN (
   VALUES
     ('Campus Bites', 'Veg Thali', 'Rice, dal, sabzi, roti, and salad', 120.00, TRUE),
     ('Campus Bites', 'Paneer Wrap', 'Grilled paneer wrap with chutney', 90.00, TRUE),
-    ('North Plate', 'Pasta Alfredo', 'Creamy white sauce pasta', 150.00, TRUE),
-    ('Green Bowl', 'Protein Salad', 'Fresh greens with chickpeas and seeds', 110.00, TRUE)
 ) AS v(restaurant_name, name, description, price, is_available)
   ON r.name = v.restaurant_name
 ON CONFLICT (restaurant_id, name) DO NOTHING;
