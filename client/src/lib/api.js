@@ -316,9 +316,20 @@ export const deleteCanteenUser = async (token, id) => {
   return parseResponse(res);
 };
 
-// ===== PUBLIC MENU =====
 export const getPublicMenu = async () => {
   const res = await fetch(`${API_BASE}/menu`);
   if (!res.ok) throw new Error('Failed to fetch menu');
   return parseResponse(res);
 };
+
+export async function getDashboardData(token) {
+  const res = await fetch(`${API_BASE}/dashboard`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  if (!res.ok) {
+    throw new Error('Failed to fetch dashboard data');
+  }
+  return res.json();
+}
