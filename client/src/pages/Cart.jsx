@@ -27,7 +27,7 @@ export default function Cart() {
       try {
         const userData = await getCurrentUser(token);
         setUser(userData);
-      } catch (_) {
+      } catch {
         localStorage.removeItem('token');
         navigate('/login');
       } finally {
@@ -72,16 +72,16 @@ export default function Cart() {
       activePath="/cart"
       userRole={user?.role || 'student'}
       sidebarFooter={
-        <div className="rounded-2xl bg-surface-container-low p-4">
+        <div className="rounded-lg border border-outline-variant/70 bg-white p-4">
           <p className="text-sm font-semibold text-on-surface">{user?.full_name || 'Student'}</p>
           <p className="text-xs text-on-surface-variant">Student ID: {user?.id ?? '-'}</p>
           <p className="mt-2 text-xs text-on-surface-variant">Balance: रू {balance.toFixed(2)}</p>
         </div>
       }
       desktopHeader={
-        <header className="sticky top-0 z-40 flex h-20 items-center justify-between gap-4 bg-surface-bright/80 px-8 shadow-sm backdrop-blur-md">
+        <header className="sticky top-0 z-40 flex h-[68px] items-center justify-between gap-4 border-b border-outline-variant/70 bg-white/95 px-5 backdrop-blur sm:px-8">
           <div className="flex items-center gap-4">
-            <span className="text-3xl font-bold text-primary">Shopping Cart</span>
+            <span className="font-display text-2xl font-semibold text-on-surface">Your cart</span>
           </div>
           <div className="hidden flex-col items-end md:flex">
             <span className="text-xs text-on-surface-variant">Total Items</span>
@@ -92,7 +92,7 @@ export default function Cart() {
       mobileNav={
         <button
           onClick={() => navigate('/menu')}
-          className="fixed right-6 bottom-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-on-primary shadow-2xl transition-all hover:scale-110 active:scale-95 md:hidden"
+          className="fixed bottom-20 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-white shadow-lg transition-colors hover:bg-primary/90 md:hidden"
         >
           <span className="material-symbols-outlined">shopping_bag</span>
         </button>
@@ -100,7 +100,7 @@ export default function Cart() {
       onOrders={() => navigate('/orders')}
       onProfile={() => navigate('/profile')}
     >
-      <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-7 px-5 py-6 sm:px-8 lg:px-10">
         {error && (
           <div className="rounded-lg border border-error bg-error-container/10 p-4">
             <p className="text-sm text-error">{error}</p>
@@ -108,13 +108,13 @@ export default function Cart() {
         )}
 
         {cartItems.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-outline-variant/30 py-16">
+          <div className="flex flex-col items-center justify-center rounded-lg border border-outline-variant/70 bg-white px-5 py-16 text-center">
             <span className="material-symbols-outlined text-6xl text-on-surface-variant/30 mb-4">shopping_cart</span>
             <h2 className="text-2xl font-bold text-on-surface mb-2">Your cart is empty</h2>
             <p className="text-on-surface-variant mb-6">Start adding delicious items from the menu!</p>
             <button
               onClick={() => navigate('/menu')}
-              className="rounded-xl bg-primary px-6 py-3 font-bold text-on-primary transition-all hover:bg-primary/90 active:scale-95"
+              className="rounded-md bg-primary px-6 py-3 font-semibold text-white transition-colors hover:bg-primary/90"
             >
               Continue Shopping
             </button>
@@ -125,14 +125,14 @@ export default function Cart() {
               {cartItems.map((item) => (
                 <div
                   key={item.menu_item_id}
-                  className="flex gap-4 rounded-xl border border-outline-variant/10 bg-surface-container-lowest p-4 shadow-sm"
+                  className="flex gap-4 rounded-lg border border-outline-variant/70 bg-white p-4"
                 >
-                  <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-lg">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="h-full w-full object-cover"
-                    />
+                  <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-md bg-primary-container sm:h-24 sm:w-24">
+                    {item.image ? (
+                      <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
+                    ) : (
+                      <span className="material-symbols-outlined text-4xl text-primary/40" aria-hidden="true">lunch_dining</span>
+                    )}
                   </div>
 
                   <div className="flex-grow">
@@ -168,7 +168,7 @@ export default function Cart() {
               ))}
             </div>
 
-            <div className="rounded-2xl border border-outline-variant/10 bg-surface-container-lowest p-6 shadow-md h-fit sticky top-32">
+              <div className="h-fit rounded-lg border border-outline-variant/70 bg-white p-5 lg:sticky lg:top-24">
               <h3 className="mb-4 text-lg font-bold text-on-surface">Order Summary</h3>
 
               <div className="mb-4 space-y-2 border-b border-outline-variant/20 pb-4">
@@ -203,9 +203,9 @@ export default function Cart() {
               <button
                 onClick={handleCheckout}
                 disabled={!canCheckout || placing}
-                className={`w-full rounded-xl py-3 font-bold uppercase tracking-wider transition-all ${
+                className={`w-full rounded-md py-3 font-semibold transition-colors ${
                   canCheckout && !placing
-                    ? 'bg-primary text-on-primary shadow-md hover:bg-primary/90 active:scale-95'
+                    ? 'bg-primary text-white hover:bg-primary/90'
                     : 'cursor-not-allowed bg-surface-container text-on-surface-variant/40'
                 }`}
               >

@@ -77,7 +77,7 @@ export default function Profile() {
       activePath="/profile"
       userRole={user?.role || 'student'}
       sidebarFooter={
-        <div className="rounded-2xl bg-surface-container-low p-4">
+        <div className="rounded-lg border border-outline-variant/70 bg-white p-4">
           <p className="text-sm font-semibold text-on-surface">{displayUser.full_name || 'Student'}</p>
           <p className="text-xs text-on-surface-variant">Student ID: {displayUser.id ?? '-'}</p>
           <p className="mt-2 text-xs text-on-surface-variant">Member since</p>
@@ -87,13 +87,13 @@ export default function Profile() {
         </div>
       }
       desktopHeader={
-        <header className="sticky top-0 z-40 flex h-20 items-center justify-between gap-4 bg-surface-bright/80 px-8 shadow-sm backdrop-blur-md">
+        <header className="sticky top-0 z-40 flex h-[68px] items-center justify-between gap-4 border-b border-outline-variant/70 bg-white/95 px-5 backdrop-blur sm:px-8">
           <div className="flex items-center gap-4">
-            <span className="text-3xl font-bold text-primary">My Profile</span>
+            <span className="font-display text-2xl font-semibold text-on-surface">Profile</span>
           </div>
           <button
             onClick={handleLogout}
-            className="rounded-lg bg-error/10 px-4 py-2 text-sm font-bold text-error transition-colors hover:bg-error/20"
+            className="rounded-md border border-outline-variant/70 px-4 py-2 text-sm font-semibold text-on-surface-variant transition-colors hover:bg-surface-container"
           >
             Logout
           </button>
@@ -102,7 +102,7 @@ export default function Profile() {
       mobileNav={
         <button
           onClick={() => navigate('/menu')}
-          className="fixed right-6 bottom-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-on-primary shadow-2xl transition-all hover:scale-110 active:scale-95 md:hidden"
+          className="fixed bottom-20 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-white shadow-lg transition-colors hover:bg-primary/90 md:hidden"
         >
           <span className="material-symbols-outlined">person</span>
         </button>
@@ -110,7 +110,7 @@ export default function Profile() {
       onOrders={() => navigate('/orders')}
       onProfile={() => {}}
     >
-      <div className="mx-auto max-w-2xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-3xl space-y-6 px-5 py-6 sm:px-8 lg:px-10">
         {message.text && (
           <div className={`rounded-lg p-4 flex items-center gap-3 ${
             message.type === 'success' ? 'border border-green-200 bg-green-50' : 'border border-error/20 bg-error/10'
@@ -125,14 +125,14 @@ export default function Profile() {
         )}
 
         {/* Profile Header */}
-        <div className="rounded-2xl border border-outline-variant/10 bg-surface-container-lowest p-8 shadow-md">
+        <div className="rounded-lg border border-outline-variant/70 bg-white p-6 sm:p-8">
           <div className="flex items-start justify-between mb-6">
             <div className="flex items-center gap-4">
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary/20">
+              <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-primary-container">
                 <span className="material-symbols-outlined text-4xl text-primary">account_circle</span>
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-on-surface">{displayUser.full_name || 'Student'}</h2>
+                <h2 className="font-display text-2xl font-semibold text-on-surface">{displayUser.full_name || 'Student'}</h2>
                 <p className="text-sm text-on-surface-variant">{displayUser.email}</p>
                 <p className="text-xs text-on-surface-variant uppercase tracking-widest font-semibold">
                   {displayUser.role || 'User'}
@@ -158,11 +158,10 @@ export default function Profile() {
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-3 gap-4 border-t border-outline-variant/20 pt-6">
+          <div className="grid grid-cols-1 gap-4 border-t border-outline-variant/70 pt-5 sm:grid-cols-3">
             <div className="text-center">
-              <p className="text-xs text-on-surface-variant mb-1">Wallet Balance</p>
-              <p className="text-2xl font-bold text-primary">रू {parseFloat(displayUser.balance || 0).toFixed(2)}</p>
-              <p className="text-xs text-on-surface-variant mt-1">Topped up by canteen</p>
+              <p className="mb-1 text-xs text-on-surface-variant">Wallet balance</p>
+              <p className="font-display text-2xl font-semibold text-primary">रू {parseFloat(displayUser.balance || 0).toFixed(2)}</p>
             </div>
             <div className="text-center">
               <p className="text-xs text-on-surface-variant mb-1">Total Orders</p>
@@ -181,7 +180,7 @@ export default function Profile() {
 
         {/* Edit Form — name only */}
         {editing && (
-          <div className="rounded-2xl border border-outline-variant/10 bg-surface-container-lowest p-8 shadow-md">
+          <div className="rounded-lg border border-outline-variant/70 bg-white p-6 sm:p-8">
             <h3 className="mb-6 text-lg font-bold text-on-surface">Edit Profile</h3>
             <div className="space-y-6">
               <div className="space-y-2">
@@ -243,19 +242,18 @@ export default function Profile() {
         </div>
 
         {/* Danger Zone */}
-        <div className="rounded-2xl border border-error/20 bg-error/5 p-8 shadow-md">
-          <h3 className="mb-4 text-lg font-bold text-error flex items-center gap-2">
-            <span className="material-symbols-outlined">warning</span>
-            Danger Zone
+          <div className="rounded-lg border border-outline-variant/70 bg-white p-6 sm:p-8">
+          <h3 className="mb-3 font-display text-lg font-semibold text-on-surface flex items-center gap-2">
+            Sign out
           </h3>
           <p className="mb-4 text-sm text-on-surface-variant">
             Once you logout, you'll need to sign in again to access your account.
           </p>
           <button
             onClick={handleLogout}
-            className="w-full rounded-lg bg-error px-4 py-3 font-bold uppercase tracking-wider text-on-primary transition-all hover:bg-error/90 active:scale-95"
+            className="rounded-md border border-outline-variant/70 px-4 py-2.5 text-sm font-semibold text-on-surface transition-colors hover:bg-surface-container"
           >
-            Logout
+            Log out
           </button>
         </div>
       </div>

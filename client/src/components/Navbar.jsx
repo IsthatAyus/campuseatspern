@@ -4,16 +4,17 @@ function NavItem({ to, icon, label, isActive }) {
   return (
     <Link
       to={to}
-      className={`flex items-center gap-4 rounded-xl px-4 py-3 text-xs font-semibold uppercase tracking-wider ${
+      aria-current={isActive ? 'page' : undefined}
+      className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors ${
         isActive
-          ? 'bg-primary-container text-on-primary-container shadow-sm'
-          : 'text-on-surface-variant transition-all duration-300 hover:bg-surface-container-high'
+          ? 'bg-primary-container text-on-primary-container'
+          : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
       }`}
     >
-      <span className="material-symbols-outlined" style={label === 'Dashboard' ? { fontVariationSettings: "'FILL' 1" } : undefined}>
+      <span className="material-symbols-outlined text-[20px]" style={isActive ? { fontVariationSettings: "'FILL' 1" } : undefined}>
         {icon}
       </span>
-      <span className="text-xs font-semibold uppercase tracking-wider">{label}</span>
+      <span>{label}</span>
     </Link>
   );
 }
@@ -23,10 +24,10 @@ function ActionButton({ to, icon, label, onClick }) {
     return (
       <Link
         to={to}
-        className="flex items-center gap-4 rounded-xl px-4 py-3 text-on-surface-variant transition-all duration-300 hover:bg-surface-container-high"
+        className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
       >
-        <span className="material-symbols-outlined">{icon}</span>
-        <span className="text-xs font-semibold uppercase tracking-wider">{label}</span>
+        <span className="material-symbols-outlined text-[20px]">{icon}</span>
+        <span>{label}</span>
       </Link>
     );
   }
@@ -35,10 +36,10 @@ function ActionButton({ to, icon, label, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="flex items-center gap-4 rounded-xl px-4 py-3 text-on-surface-variant transition-all duration-300 hover:bg-surface-container-high"
+      className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
     >
-      <span className="material-symbols-outlined">{icon}</span>
-      <span className="text-xs font-semibold uppercase tracking-wider">{label}</span>
+      <span className="material-symbols-outlined text-[20px]">{icon}</span>
+      <span>{label}</span>
     </button>
   );
 }
@@ -47,12 +48,11 @@ export default function Navbar({
   activePath,
   sidebarFooter,
   desktopHeader,
-  mobileNav,
-  onOrders,
-  onProfile,
   children,
   userRole = 'student'
 }) {
+  const navigate = useNavigate();
+
   const getNavItems = () => {
     if (userRole === 'admin') {
       return [
@@ -79,20 +79,27 @@ export default function Navbar({
   const handleLogout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    window.location.href = '/login';
+    navigate('/login');
   };
 
   const navItems = getNavItems();
+  const homePath = userRole === 'admin' ? '/admin' : userRole === 'canteen' ? '/canteen' : '/dashboard';
 
   return (
     <div className="min-h-screen bg-background text-on-surface">
-      <aside className="fixed left-0 top-0 z-50 hidden h-screen w-64 flex-col gap-6 border-r border-outline-variant/30 bg-surface-container p-6 shadow-lg md:flex">
-        <div className="flex flex-col px-1 py-1">
-          <span className="text-2xl font-bold text-primary">CampusEats</span>
-          <span className="text-xs uppercase tracking-widest text-on-surface-variant">Himalayan Dining</span>
-        </div>
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-outline-variant/70 bg-white px-5 py-6 md:flex">
+        <Link to={homePath} className="mb-9 flex items-center gap-3 px-2" aria-label="CampusEats home">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white">
+            <span className="material-symbols-outlined text-[22px]">lunch_dining</span>
+          </span>
+          <span className="flex flex-col leading-tight">
+            <span className="font-display text-xl font-semibold text-on-surface">CampusEats</span>
+            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-on-surface-variant">Campus dining</span>
+          </span>
+        </Link>
 
-        <nav className="flex flex-grow flex-col gap-2">
+        <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-on-surface-variant/70">Workspace</p>
+        <nav className="flex flex-grow flex-col gap-1" aria-label="Main navigation">
           {navItems.map((item) => (
             item.to ? (
               <NavItem
@@ -113,14 +120,27 @@ export default function Navbar({
           ))}
         </nav>
 
-        {sidebarFooter ? <div className="mt-auto px-1 py-1">{sidebarFooter}</div> : null}
+        {sidebarFooter ? <div className="mt-auto border-t border-outline-variant/70 pt-5">{sidebarFooter}</div> : null}
       </aside>
 
-      <main className="min-h-screen md:ml-64">
+      <main className="min-h-screen pb-20 md:ml-64 md:pb-0">
         {desktopHeader}
         {children}
-        {typeof mobileNav === 'function' ? mobileNav() : mobileNav}
       </main>
+
+      <nav className="fixed inset-x-0 bottom-0 z-50 grid border-t border-outline-variant/70 bg-white/95 px-2 pb-[env(safe-area-inset-bottom)] pt-2 backdrop-blur md:hidden" style={{ gridTemplateColumns: `repeat(${navItems.filter((item) => item.to).length}, minmax(0, 1fr))` }} aria-label="Mobile navigation">
+        {navItems.filter((item) => item.to).map((item) => (
+          <Link
+            key={item.label}
+            to={item.to}
+            aria-current={activePath === item.to ? 'page' : undefined}
+            className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-md text-[10px] font-medium ${activePath === item.to ? 'text-primary' : 'text-on-surface-variant'}`}
+          >
+            <span className="material-symbols-outlined text-[21px]">{item.icon}</span>
+            <span>{item.label}</span>
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }

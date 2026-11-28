@@ -4,7 +4,7 @@ VALUES
   ('Canteen Manager', 'canteen@campuseats.local', '$2b$10$h0.aNL1wWT9CNqjvsjeou.toXoGTQDKoYyUXAfYV8FD6JxeDWI0AS', 'canteen', 0.00)
 ON CONFLICT (email) DO NOTHING;
 
-INSERT INTO restaurants (name, cuisine, location, is_open)
+INSERT INTO canteens(name, cuisine, location, is_open)
 VALUES
   ('Campus Bites', 'Indian', 'Main Block', TRUE),
   ('North Plate', 'Continental', 'North Wing', TRUE),

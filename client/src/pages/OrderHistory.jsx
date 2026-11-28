@@ -85,16 +85,16 @@ export default function OrderHistory() {
       activePath="/orders"
       userRole={user?.role || 'student'}
       sidebarFooter={
-        <div className="rounded-2xl bg-surface-container-low p-4">
+        <div className="rounded-lg border border-outline-variant/70 bg-white p-4">
           <p className="text-sm font-semibold text-on-surface">{user?.full_name || 'Student'}</p>
           <p className="text-xs text-on-surface-variant">Student ID: {user?.id ?? '-'}</p>
           <p className="mt-2 text-xs text-on-surface-variant">Total Orders: {orders.length}</p>
         </div>
       }
       desktopHeader={
-        <header className="sticky top-0 z-40 flex h-20 items-center justify-between gap-4 bg-surface-bright/80 px-8 shadow-sm backdrop-blur-md">
+        <header className="sticky top-0 z-40 flex h-[68px] items-center justify-between gap-4 border-b border-outline-variant/70 bg-white/95 px-5 backdrop-blur sm:px-8">
           <div className="flex items-center gap-4">
-            <span className="text-3xl font-bold text-primary">Order History</span>
+            <span className="font-display text-2xl font-semibold text-on-surface">Orders</span>
           </div>
           <div className="hidden flex-col items-end md:flex">
             <span className="text-xs text-on-surface-variant">Total Orders</span>
@@ -105,7 +105,7 @@ export default function OrderHistory() {
       mobileNav={
         <button
           onClick={() => navigate('/menu')}
-          className="fixed right-6 bottom-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-on-primary shadow-2xl transition-all hover:scale-110 active:scale-95 md:hidden"
+          className="fixed bottom-20 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-white shadow-lg transition-colors hover:bg-primary/90 md:hidden"
         >
           <span className="material-symbols-outlined">receipt_long</span>
         </button>
@@ -113,7 +113,7 @@ export default function OrderHistory() {
       onOrders={() => {}}
       onProfile={() => navigate('/profile')}
     >
-      <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-6 px-5 py-6 sm:px-8 lg:px-10">
         {showSuccess && (
           <div className="rounded-lg border border-green-200 bg-green-50 p-4 flex items-center gap-3">
             <span className="material-symbols-outlined text-green-600">check_circle</span>
@@ -138,11 +138,11 @@ export default function OrderHistory() {
             {orders.map((order) => (
               <div
                 key={order.id}
-                className="rounded-xl border border-outline-variant/10 bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-all"
+                className="rounded-lg border border-outline-variant/70 bg-white p-5 transition-colors hover:border-primary/40"
               >
                 <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h3 className="text-lg font-bold text-on-surface">
+                    <h3 className="font-display text-lg font-semibold text-on-surface">
                       Order #{order.id}
                     </h3>
                     <p className="text-xs text-on-surface-variant">
@@ -157,7 +157,7 @@ export default function OrderHistory() {
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <span className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider flex items-center gap-2 ${getStatusColor(order.status)}`}>
+                    <span className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-semibold capitalize ${getStatusColor(order.status)}`}>
                       <span className="material-symbols-outlined text-sm">{getStatusIcon(order.status)}</span>
                       {order.status}
                     </span>
@@ -187,13 +187,10 @@ export default function OrderHistory() {
                   </div>
                 </div>
 
-                <div className="flex gap-3 pt-4 border-t border-outline-variant/20">
-                  <button className="flex-1 rounded-lg bg-primary/10 px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary/20">
-                    Track Order
-                  </button>
+                <div className="flex justify-end border-t border-outline-variant/70 pt-4">
                   <button
                     onClick={() => navigate('/menu')}
-                    className="flex-1 rounded-lg bg-primary px-4 py-2 text-sm font-bold text-on-primary transition-colors hover:bg-primary/90"
+                    className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
                   >
                     Reorder
                   </button>

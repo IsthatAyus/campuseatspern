@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { getCurrentUser, getDashboardData } from '../lib/api';
 import Navbar from '../components/Navbar';
 
@@ -57,43 +57,25 @@ export default function Dashboard() {
       activePath="/dashboard"
       userRole={user?.role || 'student'}
       sidebarFooter={
-        <div className="rounded-xl border border-outline-variant/20 bg-surface-container-lowest p-4 shadow-sm">
+        <div className="rounded-lg border border-outline-variant/70 bg-white p-4">
           <div className="mb-1 flex items-center justify-between">
-            <span className="text-xs text-on-surface-variant">Credit Balance</span>
+            <span className="text-xs font-medium text-on-surface-variant">Wallet balance</span>
             <span className="material-symbols-outlined text-[18px] text-primary">account_balance_wallet</span>
           </div>
-          <div className="text-2xl font-bold text-primary">रू {balance.toFixed(2)}</div>
+          <div className="font-display text-2xl font-semibold text-on-surface">रू {balance.toFixed(2)}</div>
         </div>
       }
       desktopHeader={
-        <header className="sticky top-0 z-40 flex h-20 items-center justify-between gap-4 bg-surface-bright/80 px-4 shadow-sm backdrop-blur-md sm:px-6 lg:px-8">
-          <div className="flex w-full max-w-xl items-center gap-4">
-            <div className="relative w-full">
-              <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-              <input
-                className="h-10 w-full rounded-full border-none bg-surface-container-high pl-11 pr-4 text-base focus:ring-2 focus:ring-primary/20"
-                placeholder="Search for momos, thali, or beverages..."
-                type="text"
-              />
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <button className="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-surface-container-high">
-              <span className="material-symbols-outlined">notifications</span>
-            </button>
-          </div>
+          <header className="sticky top-0 z-30 flex h-[68px] items-center justify-between border-b border-outline-variant/70 bg-white/95 px-5 backdrop-blur sm:px-8">
+            <p className="text-sm font-medium text-on-surface-variant">Student workspace</p>
+            <Link to="/menu" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
+              <span className="material-symbols-outlined text-[18px]">restaurant_menu</span>
+              Browse menu
+            </Link>
         </header>
       }
-      mobileNav={
-        <button className="fixed right-6 bottom-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-on-primary shadow-2xl transition-all hover:scale-110 active:scale-95 md:hidden">
-          <span className="material-symbols-outlined">restaurant</span>
-        </button>
-      }
-      onOrders={() => {}}
-      onProfile={() => {}}
     >
-      <div className="mx-auto max-w-7xl space-y-10 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <div className="mx-auto max-w-7xl space-y-8 px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
 
         {error && (
           <div className="rounded-xl border border-error/30 bg-error-container/40 p-4 text-sm text-on-error-container">
@@ -101,41 +83,33 @@ export default function Dashboard() {
           </div>
         )}
 
-        <section className="space-y-2">
-          <div className="flex flex-col">
-            <h1 className="text-4xl font-bold tracking-tight text-primary sm:text-5xl">Namaste, {user?.full_name || 'Student'}</h1>
-            <p className="text-lg text-on-surface-variant">Ready for your favorite Himalayan flavors today?</p>
-          </div>
+        <section className="flex flex-col gap-2 border-b border-outline-variant/70 pb-6">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-secondary">Your campus table</p>
+          <h1 className="font-display text-3xl font-semibold text-on-surface sm:text-4xl">Namaste, {user?.full_name || 'Student'}</h1>
+          <p className="max-w-xl text-sm text-on-surface-variant">Your balance, recent spending, and familiar orders in one place.</p>
         </section>
 
-        <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="relative flex h-[240px] flex-col justify-between overflow-hidden rounded-2xl bg-primary p-6 text-on-primary shadow-lg lg:col-span-4">
-
-            <div className="z-10">
-              <p className="text-xs uppercase tracking-widest opacity-90">Campus Credit Balance</p>
-              <h2 className="mt-2 text-5xl font-bold">रू {balance.toFixed(2)}</h2>
+        <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="flex min-h-[220px] flex-col justify-between rounded-lg bg-[#174534] p-6 text-white lg:col-span-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white/70">Campus wallet</p>
+              <h2 className="mt-3 font-display text-4xl font-semibold">रू {balance.toFixed(2)}</h2>
             </div>
-            <div className="z-10 flex gap-2">
-              <button className="rounded-xl bg-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm transition-colors hover:bg-white/30">
-                Top Up
-              </button>
-              <button className="rounded-xl bg-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-wider backdrop-blur-sm transition-colors hover:bg-white/30">
-                History
-              </button>
-            </div>
-            <div className="absolute -right-10 -bottom-10 rotate-12 opacity-20">
-              <span className="material-symbols-outlined text-[200px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                payments
-              </span>
+            <div className="flex items-center gap-4">
+              <Link to="/menu" className="rounded-md bg-white px-4 py-2 text-sm font-semibold text-[#174534] transition-colors hover:bg-white/90">Order food</Link>
+              <Link to="/orders" className="text-sm font-medium text-white/80 underline-offset-4 hover:text-white hover:underline">Order history</Link>
             </div>
           </div>
 
-          <div className="flex h-[240px] flex-col rounded-2xl border border-outline-variant/10 bg-white p-6 shadow-md lg:col-span-8">
-            <div className="mb-6 flex items-center justify-between">
-              <h3 className="text-xl font-semibold">Weekly Spending</h3>
+          <div className="flex min-h-[220px] flex-col rounded-lg border border-outline-variant/70 bg-white p-5 sm:p-6 lg:col-span-8">
+            <div className="mb-5 flex items-center justify-between gap-4">
+              <div>
+                <h3 className="font-display text-xl font-semibold">Weekly spending</h3>
+                <p className="mt-1 text-xs text-on-surface-variant">Your last seven days</p>
+              </div>
               <div className="flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-primary" />
-                <span className="text-xs text-on-surface-variant">Food &amp; Beverage</span>
+                <span className="text-xs text-on-surface-variant">Food</span>
               </div>
             </div>
 
@@ -144,11 +118,11 @@ export default function Dashboard() {
                 No orders in the last 7 days yet.
               </div>
             ) : (
-              <div className="flex flex-grow items-end justify-between gap-4 px-1">
+              <div className="flex flex-grow items-end justify-between gap-3 px-1 pt-2">
                 {weeklySpending.map((entry) => (
                   <div key={entry.day} className="flex flex-1 flex-col items-center gap-2">
                     <div
-                      className={`group relative w-full rounded-t-lg ${entry.active ? 'bg-primary' : 'bg-surface-container hover:bg-primary/20'} transition-colors`}
+                      className={`group relative w-full rounded-t-sm ${entry.active ? 'bg-primary' : 'bg-primary/20 hover:bg-primary/40'} transition-colors`}
                       style={{ height: `${Math.max(entry.heightPct, 4)}%` }}
                     >
                       <div className="absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-inverse-surface px-2 py-1 text-xs text-inverse-on-surface opacity-0 transition-opacity group-hover:opacity-100">
@@ -166,19 +140,20 @@ export default function Dashboard() {
         {canReorder ? (
           <section className="space-y-4">
             <div className="flex items-center justify-between gap-4">
-              <h3 className="text-xl font-semibold">Quick Re-order</h3>
-              <a className="text-sm font-semibold text-primary hover:underline" href="#">
-                View All Favorites
-              </a>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-secondary">Made familiar</p>
+                <h3 className="mt-1 font-display text-2xl font-semibold">Your regulars</h3>
+              </div>
+              <Link className="text-sm font-semibold text-primary hover:underline" to="/menu">See full menu</Link>
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {favoriteItems.map((item) => (
                 <div
                   key={item.id}
-                  className="flex cursor-pointer items-center gap-4 rounded-2xl border border-outline-variant/10 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+                  className="flex items-center gap-4 rounded-lg border border-outline-variant/70 bg-white p-4 transition-colors hover:border-primary/40"
                 >
-                  <div className="h-20 w-20 overflow-hidden rounded-xl bg-surface-variant">
+                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-md bg-surface-container">
                     {item.image ? (
                       <img alt={item.name} className="h-full w-full object-cover" src={item.image} />
                     ) : (
@@ -188,47 +163,41 @@ export default function Dashboard() {
                     )}
                   </div>
                   <div className="flex-grow">
-                    <h4 className="text-lg font-semibold">{item.name}</h4>
+                    <h4 className="font-display text-lg font-semibold">{item.name}</h4>
                     <p className="text-xs text-on-surface-variant">{item.note}</p>
                     <div className="mt-1 text-sm font-semibold text-primary">{item.price}</div>
                   </div>
-                  <button
-                    disabled={!item.isAvailable}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-container text-on-primary-container transition-all hover:opacity-80 active:scale-95 disabled:opacity-40"
+                  <Link
+                    to="/menu"
+                    aria-label={`Find ${item.name} in the menu`}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary-container text-on-primary-container transition-colors hover:bg-primary/20"
                   >
-                    <span className="material-symbols-outlined">add_shopping_cart</span>
-                  </button>
+                    <span className="material-symbols-outlined">arrow_outward</span>
+                  </Link>
                 </div>
               ))}
             </div>
           </section>
         ) : (
-          <section className="rounded-2xl border border-dashed border-outline-variant bg-white p-6 text-center shadow-sm">
-            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-primary-container text-on-primary-container">
-              <span className="material-symbols-outlined">history</span>
-            </div>
-            <h3 className="text-xl font-semibold text-on-surface">Re-order unlocks after your first order</h3>
+          <section className="rounded-lg border border-outline-variant bg-white p-6">
+            <h3 className="font-display text-xl font-semibold text-on-surface">Your regulars will show up here</h3>
             <p className="mt-2 text-sm text-on-surface-variant">
-              Once you place an order, your recent favorites will appear here for quick re-order.
+              Place an order and your most-ordered dishes will be easy to find next time.
             </p>
           </section>
         )}
 
         <section className="space-y-4 pb-16">
           <div className="flex items-center justify-between gap-4">
-            <h3 className="text-xl font-semibold">Recommended for You</h3>
-            <div className="flex gap-2">
-              <button className="flex h-8 w-8 items-center justify-center rounded-full border border-outline-variant text-on-surface-variant transition-colors hover:bg-surface-container-high">
-                <span className="material-symbols-outlined">chevron_left</span>
-              </button>
-              <button className="flex h-8 w-8 items-center justify-center rounded-full border border-outline-variant text-on-surface-variant transition-colors hover:bg-surface-container-high">
-                <span className="material-symbols-outlined">chevron_right</span>
-              </button>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.12em] text-secondary">Popular around campus</p>
+              <h3 className="mt-1 font-display text-2xl font-semibold">Recommended for you</h3>
             </div>
+            <Link to="/menu" className="text-sm font-semibold text-primary hover:underline">Browse menu</Link>
           </div>
 
           {recommendedItems.length === 0 ? (
-            <div className="rounded-2xl border border-outline-variant/10 bg-white p-6 text-center text-sm text-on-surface-variant shadow-sm">
+            <div className="rounded-lg border border-outline-variant/70 bg-white p-6 text-sm text-on-surface-variant">
               No recommendations yet — check back once more orders come in.
             </div>
           ) : (
@@ -236,13 +205,13 @@ export default function Dashboard() {
               {recommendedItems.map((item) => (
                 <div
                   key={item.id}
-                  className="group cursor-pointer overflow-hidden rounded-2xl border border-outline-variant/10 bg-white shadow-sm transition-all hover:shadow-lg"
+                  className="group overflow-hidden rounded-lg border border-outline-variant/70 bg-white transition-colors hover:border-primary/40"
                 >
-                  <div className="relative h-48 bg-surface-variant">
+                  <div className="relative h-40 bg-surface-container">
                     {item.image ? (
                       <img
                         alt={item.name}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover"
                         src={item.image}
                       />
                     ) : (
@@ -250,17 +219,17 @@ export default function Dashboard() {
                         <span className="material-symbols-outlined text-4xl">restaurant</span>
                       </div>
                     )}
-                    <div className="absolute top-3 right-3 rounded-full bg-white/90 px-2 py-1 text-xs font-semibold text-primary shadow-sm backdrop-blur-md">
+                    <div className="absolute right-3 top-3 rounded-md bg-white px-2 py-1 text-xs font-semibold text-primary">
                       {item.price}
                     </div>
                   </div>
 
                   <div className="space-y-2 p-4">
-                    <h4 className="text-lg font-bold">{item.name}</h4>
+                    <h4 className="font-display text-lg font-semibold">{item.name}</h4>
                     <p className="text-xs text-on-surface-variant">{item.subtitle}</p>
                     {item.orderCount > 0 && (
                       <div className="pt-1">
-                        <span className="rounded-full bg-secondary-container px-2 py-1 text-xs text-on-secondary-container">
+                          <span className="inline-block rounded-md bg-secondary-container px-2 py-1 text-xs text-on-secondary-container">
                           Ordered {item.orderCount}x this month
                         </span>
                       </div>
