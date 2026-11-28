@@ -10,11 +10,13 @@ import Navbar from '../components/Navbar';
 // ── Reusable Modal ──────────────────────────────────────────────
 function Modal({ title, onClose, children }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-      <div className="w-full max-w-md rounded-2xl bg-surface-container p-6 shadow-xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 p-4 backdrop-blur-sm">
+      <div className="w-full max-w-md rounded-lg border border-outline-variant/70 bg-white p-6 shadow-xl">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-on-surface">{title}</h2>
-          <button onClick={onClose} className="material-symbols-outlined text-on-surface-variant hover:text-on-surface">close</button>
+          <h2 className="font-display text-xl font-semibold text-on-surface">{title}</h2>
+          <button type="button" onClick={onClose} aria-label="Close dialog" className="rounded-md p-1 text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface">
+            <span className="material-symbols-outlined text-xl">close</span>
+          </button>
         </div>
         {children}
       </div>
@@ -252,56 +254,59 @@ export default function AdminDashboard() {
         activePath="/admin"
         userRole={user?.role || 'admin'}
         sidebarFooter={
-          <div className="rounded-2xl bg-surface-container-low p-4">
+          <div className="rounded-lg border border-outline-variant/70 bg-surface-container-low p-4">
             <p className="text-sm font-semibold text-on-surface">{user?.full_name || 'Admin'}</p>
             <p className="text-xs text-on-surface-variant">Admin Role</p>
             <p className="mt-2 text-xs text-on-surface-variant">ID: {user?.id ?? '-'}</p>
           </div>
         }
         desktopHeader={
-          <header className="sticky top-0 z-40 flex h-20 items-center justify-between gap-4 bg-surface-bright/80 px-8 shadow-sm backdrop-blur-md">
-            <span className="text-3xl font-bold text-primary">Admin Dashboard</span>
+          <header className="sticky top-0 z-40 flex h-[68px] items-center justify-between gap-4 border-b border-outline-variant/70 bg-white/95 px-5 backdrop-blur sm:px-8">
+            <div>
+              <p className="text-xs font-medium text-on-surface-variant">CampusEats · Administration</p>
+              <h1 className="mt-0.5 font-display text-xl font-semibold text-on-surface">Admin dashboard</h1>
+            </div>
           </header>
         }
         mobileNav={null}
         onOrders={() => {}}
         onProfile={() => {}}
       >
-        <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl space-y-6 px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
 
           {/* Stats */}
           {activeTab === 'overview' && stats && (
-            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <section aria-label="Campus overview statistics" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {[
-                { label: 'Total Students', value: stats.totalStudents, icon: 'group' },
-                { label: 'Canteen Users', value: stats.totalCanteenUsers, icon: 'restaurant' },
-                { label: 'Total Orders', value: stats.totalOrders, icon: 'shopping_bag' },
-                { label: 'Total Revenue', value: `रू ${stats.totalRevenue.toFixed(2)}`, icon: 'trending_up' },
+                { label: 'Total students', value: stats.totalStudents, icon: 'group' },
+                { label: 'Canteen users', value: stats.totalCanteenUsers, icon: 'restaurant' },
+                { label: 'Total orders', value: stats.totalOrders, icon: 'shopping_bag' },
+                { label: 'Total revenue', value: `रू ${stats.totalRevenue.toFixed(2)}`, icon: 'trending_up' },
               ].map(({ label, value, icon }) => (
-                <div key={label} className="rounded-2xl border border-outline-variant/10 bg-surface-container-lowest p-6 shadow-sm">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-xs text-on-surface-variant">{label}</p>
-                      <h3 className="mt-2 text-3xl font-bold text-primary">{value}</h3>
-                    </div>
-                    <span className="material-symbols-outlined text-5xl text-primary/20">{icon}</span>
+                <div key={label} className="rounded-lg border border-outline-variant/70 bg-white p-5">
+                  <div className="mb-5 flex items-center justify-between">
+                    <p className="text-sm font-medium text-on-surface-variant">{label}</p>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-md bg-primary-container text-primary">
+                      <span className="material-symbols-outlined text-xl">{icon}</span>
+                    </span>
                   </div>
+                  <p className="font-display text-3xl font-semibold leading-none text-on-surface">{value}</p>
                 </div>
               ))}
             </section>
           )}
 
           {/* Tab Nav */}
-          <div className="sticky top-20 z-30 flex gap-2 overflow-x-auto bg-background/95 backdrop-blur-sm">
+          <div role="tablist" aria-label="Admin sections" className="sticky top-[68px] z-30 flex gap-1 overflow-x-auto border-b border-outline-variant/70 bg-background/95 pt-1 backdrop-blur-sm">
             {[
               { id: 'overview', label: 'Overview' },
               { id: 'students', label: 'Students' },
               { id: 'canteen', label: 'Canteen Users' },
               { id: 'menu', label: 'Menu Items' },
             ].map(({ id, label }) => (
-              <button key={id} onClick={() => setActiveTab(id)}
-                className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all ${
-                  activeTab === id ? 'bg-primary text-on-primary' : 'bg-surface-container-high text-on-surface-variant hover:bg-primary-container'
+              <button key={id} type="button" role="tab" aria-selected={activeTab === id} onClick={() => setActiveTab(id)}
+                className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-primary ${
+                  activeTab === id ? 'border-primary text-primary' : 'border-transparent text-on-surface-variant hover:border-outline hover:text-on-surface'
                 }`}
               >{label}</button>
             ))}
@@ -313,19 +318,21 @@ export default function AdminDashboard() {
 
           {/* Students Table */}
           {activeTab === 'students' && (
-            <section className="overflow-hidden rounded-2xl border border-outline-variant/10 bg-surface-container-lowest shadow-sm">
+            <section className="overflow-hidden rounded-lg border border-outline-variant/70 bg-white">
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="bg-surface-container-high">
+                  <thead className="border-b border-outline-variant/70 bg-surface-container-low">
                     <tr>
                       {['Name', 'Email', 'Balance', 'Orders', 'Joined', 'Actions'].map(h => (
                         <th key={h} className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-on-surface-variant">{h}</th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-outline-variant/10">
-                    {students.map(s => (
-                      <tr key={s.id} className="transition-colors hover:bg-surface-container-high">
+                  <tbody className="divide-y divide-outline-variant/60">
+                    {students.length === 0 ? (
+                      <tr><td colSpan="6" className="px-6 py-12 text-center text-sm text-on-surface-variant">No students to show yet.</td></tr>
+                    ) : students.map(s => (
+                      <tr key={s.id} className="transition-colors hover:bg-surface-container-low">
                         <td className="px-6 py-4 text-sm font-medium text-on-surface">{s.full_name}</td>
                         <td className="px-6 py-4 text-sm text-on-surface-variant">{s.email}</td>
                         <td className="px-6 py-4 text-sm font-semibold text-primary">रू {parseFloat(s.balance).toFixed(2)}</td>
@@ -334,11 +341,11 @@ export default function AdminDashboard() {
                         <td className="px-6 py-4">
                           <div className="flex gap-2">
                             <button onClick={() => openModal('edit-student', s)}
-                              className="rounded-lg bg-primary-container px-3 py-1 text-xs font-semibold text-on-primary-container hover:opacity-80">
+                              className="rounded-md border border-outline-variant px-3 py-1.5 text-xs font-semibold text-on-surface transition-colors hover:bg-surface-container-low">
                               Edit
                             </button>
                             <button onClick={() => openModal('delete-student', s)}
-                              className="rounded-lg bg-error-container px-3 py-1 text-xs font-semibold text-on-error-container hover:opacity-80">
+                              className="rounded-md border border-error/20 px-3 py-1.5 text-xs font-semibold text-error transition-colors hover:bg-error-container">
                               Delete
                             </button>
                           </div>
@@ -353,40 +360,42 @@ export default function AdminDashboard() {
 
           {/* Canteen Users Table */}
           {activeTab === 'canteen' && (
-            <section className="overflow-hidden rounded-2xl border border-outline-variant/10 bg-surface-container-lowest shadow-sm">
+            <section className="overflow-hidden rounded-lg border border-outline-variant/70 bg-white">
               <div className="flex items-center justify-between px-6 py-4">
-                <h2 className="text-sm font-semibold text-on-surface">Canteen Users</h2>
+                <h2 className="font-display text-lg font-semibold text-on-surface">Canteen users</h2>
                 <button onClick={() => openModal('add-canteen')}
-                  className="flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-on-primary hover:opacity-90">
+                  className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary transition-colors hover:bg-primary/90">
                   <span className="material-symbols-outlined text-sm">add</span> Add User
                 </button>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="bg-surface-container-high">
+                  <thead className="border-y border-outline-variant/70 bg-surface-container-low">
                     <tr>
                       {['Name', 'Email', 'Role', 'Joined', 'Actions'].map(h => (
                         <th key={h} className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-on-surface-variant">{h}</th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-outline-variant/10">
-                    {canteenUsers.map(u => (
-                      <tr key={u.id} className="transition-colors hover:bg-surface-container-high">
+                  <tbody className="divide-y divide-outline-variant/60">
+                    {canteenUsers.length === 0 ? (
+                      <tr><td colSpan="5" className="px-6 py-12 text-center text-sm text-on-surface-variant">No canteen users to show yet.</td></tr>
+                    ) : canteenUsers.map(u => (
+                      <tr key={u.id} className="transition-colors hover:bg-surface-container-low">
                         <td className="px-6 py-4 text-sm font-medium text-on-surface">{u.full_name}</td>
                         <td className="px-6 py-4 text-sm text-on-surface-variant">{u.email}</td>
                         <td className="px-6 py-4 text-sm">
-                          <span className="rounded-full bg-secondary-container px-3 py-1 text-xs font-semibold text-on-secondary-container">{u.role}</span>
+                          <span className="rounded-md bg-secondary-container px-2 py-1 text-xs font-semibold text-on-secondary-container">{u.role}</span>
                         </td>
                         <td className="px-6 py-4 text-sm text-on-surface-variant">{new Date(u.created_at).toLocaleDateString()}</td>
                         <td className="px-6 py-4">
                           <div className="flex gap-2">
                             <button onClick={() => openModal('edit-canteen', u)}
-                              className="rounded-lg bg-primary-container px-3 py-1 text-xs font-semibold text-on-primary-container hover:opacity-80">
+                              className="rounded-md border border-outline-variant px-3 py-1.5 text-xs font-semibold text-on-surface transition-colors hover:bg-surface-container-low">
                               Edit
                             </button>
                             <button onClick={() => openModal('delete-canteen', u)}
-                              className="rounded-lg bg-error-container px-3 py-1 text-xs font-semibold text-on-error-container hover:opacity-80">
+                              className="rounded-md border border-error/20 px-3 py-1.5 text-xs font-semibold text-error transition-colors hover:bg-error-container">
                               Delete
                             </button>
                           </div>
@@ -401,24 +410,26 @@ export default function AdminDashboard() {
 
           {/* Menu Items Table (read-only) */}
           {activeTab === 'menu' && (
-            <section className="overflow-hidden rounded-2xl border border-outline-variant/10 bg-surface-container-lowest shadow-sm">
+            <section className="overflow-hidden rounded-lg border border-outline-variant/70 bg-white">
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="bg-surface-container-high">
+                  <thead className="border-b border-outline-variant/70 bg-surface-container-low">
                     <tr>
                       {['Item', 'Restaurant', 'Price', 'Status'].map(h => (
                         <th key={h} className="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-on-surface-variant">{h}</th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-outline-variant/10">
-                    {menuItems.map(item => (
-                      <tr key={item.id} className="transition-colors hover:bg-surface-container-high">
+                  <tbody className="divide-y divide-outline-variant/60">
+                    {menuItems.length === 0 ? (
+                      <tr><td colSpan="4" className="px-6 py-12 text-center text-sm text-on-surface-variant">No menu items to show yet.</td></tr>
+                    ) : menuItems.map(item => (
+                      <tr key={item.id} className="transition-colors hover:bg-surface-container-low">
                         <td className="px-6 py-4 text-sm font-medium text-on-surface">{item.name}</td>
                         <td className="px-6 py-4 text-sm text-on-surface-variant">{item.restaurant_name}</td>
                         <td className="px-6 py-4 text-sm font-semibold text-primary">रू {parseFloat(item.price).toFixed(2)}</td>
                         <td className="px-6 py-4 text-sm">
-                          <span className={`rounded-full px-3 py-1 text-xs font-semibold ${item.is_available ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                          <span className={`rounded-md px-2 py-1 text-xs font-semibold ${item.is_available ? 'bg-primary-container text-on-primary-container' : 'bg-error-container text-on-error-container'}`}>
                             {item.is_available ? 'Available' : 'Unavailable'}
                           </span>
                         </td>

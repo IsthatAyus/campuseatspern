@@ -113,17 +113,31 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {weeklySpending.length === 0 ? (
+            {weeklySpending.length === 0 || weeklySpending.every((entry) => entry.amount === 0) ? (
               <div className="flex flex-grow items-center justify-center text-sm text-on-surface-variant">
                 No orders in the last 7 days yet.
               </div>
             ) : (
-              <div className="flex flex-grow items-end justify-between gap-3 px-1 pt-2">
+              <div
+                role="img"
+                aria-label={`Food spending over the last seven days: ${weeklySpending.map((entry) => `${entry.day} ${entry.value}`).join(', ')}`}
+                className="relative flex h-36 items-end justify-between gap-3 px-1 pt-2"
+              >
+                <div className="pointer-events-none absolute inset-x-0 top-1/4 border-t border-outline-variant/60" />
+                <div className="pointer-events-none absolute inset-x-0 top-2/4 border-t border-outline-variant/60" />
+                <div className="pointer-events-none absolute inset-x-0 top-3/4 border-t border-outline-variant/60" />
                 {weeklySpending.map((entry) => (
                   <div key={entry.day} className="flex flex-1 flex-col items-center gap-2">
                     <div
-                      className={`group relative w-full rounded-t-sm ${entry.active ? 'bg-primary' : 'bg-primary/20 hover:bg-primary/40'} transition-colors`}
-                      style={{ height: `${Math.max(entry.heightPct, 4)}%` }}
+                      title={`${entry.day}: ${entry.value}`}
+                      className={`group relative z-10 w-full rounded-t-sm transition-colors ${
+                        entry.amount === 0
+                          ? 'bg-outline-variant'
+                          : entry.active
+                            ? 'bg-primary'
+                            : 'bg-primary/35 hover:bg-primary/60'
+                      }`}
+                      style={{ height: `${entry.amount === 0 ? 1 : Math.max(entry.heightPct, 6)}%` }}
                     >
                       <div className="absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-inverse-surface px-2 py-1 text-xs text-inverse-on-surface opacity-0 transition-opacity group-hover:opacity-100">
                         {entry.value}
@@ -201,41 +215,30 @@ export default function Dashboard() {
               No recommendations yet — check back once more orders come in.
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
               {recommendedItems.map((item) => (
-                <div
+                <Link
+                  to="/menu"
                   key={item.id}
-                  className="group overflow-hidden rounded-lg border border-outline-variant/70 bg-white transition-colors hover:border-primary/40"
+                  className="group flex min-h-36 flex-col justify-between rounded-lg border border-outline-variant/70 bg-white p-4 transition-colors hover:border-primary/50 hover:bg-surface-container-low focus-visible:outline-primary"
                 >
-                  <div className="relative h-40 bg-surface-container">
-                    {item.image ? (
-                      <img
-                        alt={item.name}
-                        className="h-full w-full object-cover"
-                        src={item.image}
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-on-surface-variant">
-                        <span className="material-symbols-outlined text-4xl">restaurant</span>
-                      </div>
-                    )}
-                    <div className="absolute right-3 top-3 rounded-md bg-white px-2 py-1 text-xs font-semibold text-primary">
-                      {item.price}
+                  <div>
+                    <div className="mb-3 flex items-start justify-between gap-3">
+                      <h4 className="font-display text-lg font-semibold leading-snug">{item.name}</h4>
+                      <span className="shrink-0 text-sm font-semibold text-primary">{item.price}</span>
                     </div>
-                  </div>
-
-                  <div className="space-y-2 p-4">
-                    <h4 className="font-display text-lg font-semibold">{item.name}</h4>
-                    <p className="text-xs text-on-surface-variant">{item.subtitle}</p>
+                    <p className="line-clamp-2 text-xs leading-relaxed text-on-surface-variant">{item.subtitle}</p>
                     {item.orderCount > 0 && (
-                      <div className="pt-1">
-                          <span className="inline-block rounded-md bg-secondary-container px-2 py-1 text-xs text-on-secondary-container">
-                          Ordered {item.orderCount}x this month
-                        </span>
-                      </div>
+                      <p className="mt-3 text-xs text-on-surface-variant">
+                        Popular · {item.orderCount} orders this month
+                      </p>
                     )}
                   </div>
-                </div>
+                  <span className="mt-4 flex items-center gap-1 text-xs font-semibold text-primary">
+                    Browse menu
+                    <span className="material-symbols-outlined text-base transition-transform group-hover:translate-x-0.5">arrow_forward</span>
+                  </span>
+                </Link>
               ))}
             </div>
           )}

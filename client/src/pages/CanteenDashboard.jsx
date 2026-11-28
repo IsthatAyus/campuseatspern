@@ -148,77 +148,100 @@ export default function CanteenDashboard() {
   if (loading) return <div className="flex h-screen items-center justify-center">Loading...</div>;
 
   const statusColors = {
-    pending: 'bg-yellow-100 text-yellow-700',
-    confirmed: 'bg-blue-100 text-blue-700',
-    preparing: 'bg-purple-100 text-purple-700',
-    ready: 'bg-green-100 text-green-700',
-    completed: 'bg-gray-100 text-gray-700',
-    cancelled: 'bg-red-100 text-red-700'
+    pending: 'bg-tertiary-container text-on-tertiary-container',
+    confirmed: 'bg-primary-container text-on-primary-container',
+    preparing: 'bg-secondary-container text-on-secondary-container',
+    ready: 'bg-primary text-on-primary',
+    completed: 'bg-surface-container-high text-on-surface-variant',
+    cancelled: 'bg-error-container text-on-error-container'
   };
+  const openOrders = orders.filter((order) => !['completed', 'cancelled'].includes(order.status)).length;
+  const availableItems = menu.filter((item) => item.is_available).length;
 
   return (
     <Navbar
       activePath="/canteen"
       userRole={user?.role || 'canteen'}
       sidebarFooter={
-        <div className="rounded-2xl bg-surface-container-low p-4">
+        <div className="rounded-lg border border-outline-variant/70 bg-surface-container-low p-4">
           <p className="text-sm font-semibold text-on-surface">{user?.full_name || 'Canteen'}</p>
           <p className="text-xs text-on-surface-variant">{restaurant?.name || 'Canteen Staff'}</p>
           <p className="mt-2 text-xs text-on-surface-variant">{restaurant?.location || 'Location'}</p>
         </div>
       }
       desktopHeader={
-        <header className="sticky top-0 z-40 flex h-20 items-center justify-between gap-4 bg-surface-bright/80 px-8 shadow-sm backdrop-blur-md">
-          <div className="flex items-center gap-4">
-            <span className="text-3xl font-bold text-primary">Canteen Manager</span>
+        <header className="sticky top-0 z-40 flex h-[68px] items-center justify-between gap-4 border-b border-outline-variant/70 bg-white/95 px-5 backdrop-blur sm:px-8">
+          <div>
+            <p className="text-xs font-medium text-on-surface-variant">CampusEats · Food service</p>
+            <h1 className="mt-0.5 font-display text-xl font-semibold text-on-surface">Canteen manager</h1>
           </div>
         </header>
       }
-      mobileNav={null}
-      onOrders={() => {}}
-      onProfile={() => {}}
     >
-      <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
-        {/* Error/Success Messages */}
+      <div className="mx-auto max-w-7xl space-y-6 px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
+        <section className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {[
+            { label: 'Open orders', value: openOrders, icon: 'receipt_long' },
+            { label: 'Available items', value: availableItems, icon: 'restaurant_menu' },
+            { label: 'Menu items', value: menu.length, icon: 'menu_book' },
+          ].map(({ label, value, icon }) => (
+            <div key={label} className="rounded-lg border border-outline-variant/70 bg-white p-4 sm:p-5">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <p className="text-xs font-medium text-on-surface-variant sm:text-sm">{label}</p>
+                <span className="material-symbols-outlined text-xl text-primary/70">{icon}</span>
+              </div>
+              <p className="font-display text-2xl font-semibold leading-none text-on-surface">{value}</p>
+            </div>
+          ))}
+        </section>
+
         {error && (
-          <div className="rounded-lg border border-red-300 bg-red-50 p-4">
-            <p className="text-sm text-red-700">{error}</p>
+          <div role="alert" className="rounded-lg border border-error/25 bg-error-container/50 p-4">
+            <p className="text-sm text-on-error-container">{error}</p>
           </div>
         )}
         {success && (
-          <div className="rounded-lg border border-green-300 bg-green-50 p-4">
-            <p className="text-sm text-green-700">{success}</p>
+          <div role="status" className="rounded-lg border border-primary/25 bg-primary-container/60 p-4">
+            <p className="text-sm text-on-primary-container">{success}</p>
           </div>
         )}
 
-        {/* Tab Navigation */}
-        <div className="sticky top-20 z-30 flex gap-2 overflow-x-auto bg-background/95 backdrop-blur-sm">
+        <div role="tablist" aria-label="Canteen management sections" className="sticky top-[68px] z-30 flex gap-1 overflow-x-auto border-b border-outline-variant/70 bg-background/95 pt-1 backdrop-blur-sm">
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'menu'}
             onClick={() => setActiveTab('menu')}
-            className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all whitespace-nowrap ${
+            className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-primary ${
               activeTab === 'menu'
-                ? 'bg-primary text-on-primary'
-                : 'bg-surface-container-high text-on-surface-variant hover:bg-primary-container'
+                ? 'border-primary text-primary'
+                : 'border-transparent text-on-surface-variant hover:border-outline hover:text-on-surface'
             }`}
           >
-            Menu
+            Menu <span className="ml-1 text-xs opacity-70">{menu.length}</span>
           </button>
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'orders'}
             onClick={() => setActiveTab('orders')}
-            className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all whitespace-nowrap ${
+            className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-primary ${
               activeTab === 'orders'
-                ? 'bg-primary text-on-primary'
-                : 'bg-surface-container-high text-on-surface-variant hover:bg-primary-container'
+                ? 'border-primary text-primary'
+                : 'border-transparent text-on-surface-variant hover:border-outline hover:text-on-surface'
             }`}
           >
-            Orders
+            Orders <span className="ml-1 text-xs opacity-70">{openOrders}</span>
           </button>
           <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'balance'}
             onClick={() => setActiveTab('balance')}
-            className={`rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all whitespace-nowrap ${
+            className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-primary ${
               activeTab === 'balance'
-                ? 'bg-primary text-on-primary'
-                : 'bg-surface-container-high text-on-surface-variant hover:bg-primary-container'
+                ? 'border-primary text-primary'
+                : 'border-transparent text-on-surface-variant hover:border-outline hover:text-on-surface'
             }`}
           >
             Add Balance
@@ -229,72 +252,84 @@ export default function CanteenDashboard() {
         {activeTab === 'menu' && (
           <section className="space-y-8">
             {/* Add New Item Form */}
-            <div className="rounded-2xl border border-outline-variant/10 bg-surface-container-lowest p-6 shadow-sm">
-              <h2 className="text-xl font-bold text-on-surface mb-6">Add New Menu Item</h2>
+            <div className="rounded-lg border border-outline-variant/70 bg-white p-5 sm:p-6">
+              <div className="mb-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">Menu management</p>
+                <h2 className="mt-1 font-display text-xl font-semibold text-on-surface">Add a menu item</h2>
+              </div>
               <form onSubmit={handleAddMenuItem} className="space-y-4">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   <div>
-                    <label className="text-sm font-medium text-on-surface-variant">Item Name *</label>
+                    <label htmlFor="menu-item-name" className="text-sm font-medium text-on-surface-variant">Item name *</label>
                     <input
+                      id="menu-item-name"
                       type="text"
                       value={newItem.name}
                       onChange={(e) => setNewItem({ ...newItem, name: e.target.value })}
                       placeholder="e.g., Buff Momo"
-                      className="mt-1 w-full rounded-lg border border-outline-variant bg-surface-container-high px-4 py-2 text-on-surface focus:ring-2 focus:ring-primary"
+                      className="mt-1 w-full rounded-md border border-outline-variant bg-white px-3 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-on-surface-variant">Price (रू) *</label>
+                    <label htmlFor="menu-item-price" className="text-sm font-medium text-on-surface-variant">Price (रू) *</label>
                     <input
+                      id="menu-item-price"
                       type="number"
                       value={newItem.price}
                       onChange={(e) => setNewItem({ ...newItem, price: e.target.value })}
                       placeholder="150"
                       step="0.01"
-                      className="mt-1 w-full rounded-lg border border-outline-variant bg-surface-container-high px-4 py-2 text-on-surface focus:ring-2 focus:ring-primary"
+                      className="mt-1 w-full rounded-md border border-outline-variant bg-white px-3 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-on-surface-variant">Description</label>
+                    <label htmlFor="menu-item-description" className="text-sm font-medium text-on-surface-variant">Description</label>
                     <input
+                      id="menu-item-description"
                       type="text"
                       value={newItem.description}
                       onChange={(e) => setNewItem({ ...newItem, description: e.target.value })}
                       placeholder="Item description"
-                      className="mt-1 w-full rounded-lg border border-outline-variant bg-surface-container-high px-4 py-2 text-on-surface focus:ring-2 focus:ring-primary"
+                      className="mt-1 w-full rounded-md border border-outline-variant bg-white px-3 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
                 </div>
                 <button
                   type="submit"
-                  className="rounded-lg bg-primary px-6 py-2 font-semibold text-on-primary hover:bg-primary/90 transition-colors"
+                  className="inline-flex items-center rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary/90"
                 >
-                  <span className="material-symbols-outlined mr-2 inline">add</span>
-                  Add Item
+                  <span className="material-symbols-outlined mr-2 text-lg">add</span>
+                  Add menu item
                 </button>
               </form>
             </div>
 
             {/* Menu Items List */}
             <div className="space-y-4">
-              <h2 className="text-xl font-bold text-on-surface">Current Menu</h2>
+              <h2 className="font-display text-xl font-semibold text-on-surface">Current menu</h2>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {menu.map((item) => (
-                  <div key={item.id} className="rounded-xl border border-outline-variant/10 bg-surface-container-lowest p-4 shadow-sm hover:shadow-md transition-shadow">
+                {menu.length === 0 ? (
+                  <div className="rounded-lg border border-dashed border-outline-variant bg-white p-8 text-center sm:col-span-2 lg:col-span-3">
+                    <span className="material-symbols-outlined text-3xl text-on-surface-variant/70">restaurant_menu</span>
+                    <p className="mt-2 text-sm font-medium text-on-surface">Your menu is empty</p>
+                    <p className="mt-1 text-sm text-on-surface-variant">Add your first item using the form above.</p>
+                  </div>
+                ) : menu.map((item) => (
+                  <div key={item.id} className="rounded-lg border border-outline-variant/70 bg-white p-4 transition-colors hover:border-primary/40">
                     <div className="flex items-start justify-between mb-2">
-                      <h3 className="font-bold text-on-surface">{item.name}</h3>
-                      <span className={`text-xs font-semibold px-2 py-1 rounded-full ${
-                        item.is_available ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                      <h3 className="font-display text-lg font-semibold text-on-surface">{item.name}</h3>
+                      <span className={`rounded-md px-2 py-1 text-xs font-semibold ${
+                        item.is_available ? 'bg-primary-container text-on-primary-container' : 'bg-error-container text-on-error-container'
                       }`}>
                         {item.is_available ? 'Available' : 'Sold Out'}
                       </span>
                     </div>
-                    <p className="text-xs text-on-surface-variant mb-3">{item.description}</p>
-                    <p className="text-lg font-bold text-primary mb-4">रू {parseFloat(item.price).toFixed(2)}</p>
+                    <p className="mb-3 min-h-8 text-sm leading-relaxed text-on-surface-variant">{item.description || 'No description provided.'}</p>
+                    <p className="mb-4 text-lg font-semibold text-primary">रू {parseFloat(item.price).toFixed(2)}</p>
                     <div className="flex gap-2">
                       <button
                         onClick={() => handleToggleAvailability(item.id, item.is_available)}
-                        className="flex-1 rounded-lg bg-surface-container-high px-3 py-2 text-xs font-semibold text-on-surface-variant hover:bg-surface-container-highest transition-colors"
+                        className="flex-1 rounded-md border border-outline-variant px-3 py-2 text-xs font-semibold text-on-surface-variant transition-colors hover:bg-surface-container-low"
                       >
                         <span className="material-symbols-outlined inline mr-1 text-sm">
                           {item.is_available ? 'visibility_off' : 'visibility'}
@@ -303,9 +338,10 @@ export default function CanteenDashboard() {
                       </button>
                       <button
                         onClick={() => handleDeleteMenuItem(item.id)}
-                        className="rounded-lg bg-red-100 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-200 transition-colors"
+                        aria-label={`Delete ${item.name}`}
+                        className="rounded-md border border-error/20 px-3 py-2 text-error transition-colors hover:bg-error-container"
                       >
-                        <span className="material-symbols-outlined inline text-sm">delete</span>
+                        <span className="material-symbols-outlined text-base">delete</span>
                       </button>
                     </div>
                   </div>
@@ -318,28 +354,33 @@ export default function CanteenDashboard() {
         {/* Orders Management */}
         {activeTab === 'orders' && (
           <section className="space-y-4">
-            <h2 className="text-xl font-bold text-on-surface">Order Management</h2>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">Kitchen queue</p>
+              <h2 className="mt-1 font-display text-xl font-semibold text-on-surface">Order management</h2>
+            </div>
             <div className="space-y-4">
               {orders.length === 0 ? (
-                <div className="rounded-2xl border border-outline-variant/10 bg-surface-container-lowest p-8 text-center">
-                  <p className="text-on-surface-variant">No orders yet</p>
+                <div className="rounded-lg border border-dashed border-outline-variant bg-white p-10 text-center">
+                  <span className="material-symbols-outlined text-3xl text-on-surface-variant/70">receipt_long</span>
+                  <p className="mt-2 text-sm font-medium text-on-surface">No orders yet</p>
+                  <p className="mt-1 text-sm text-on-surface-variant">New orders will appear here when students check out.</p>
                 </div>
               ) : (
                 orders.map((order) => (
-                  <div key={order.id} className="rounded-xl border border-outline-variant/10 bg-surface-container-lowest p-4 shadow-sm">
+                  <div key={order.id} className="rounded-lg border border-outline-variant/70 bg-white p-4 sm:p-5">
                     <div className="flex items-start justify-between mb-4">
                       <div>
                         <h3 className="font-bold text-on-surface">{order.full_name}</h3>
                         <p className="text-xs text-on-surface-variant">{order.email}</p>
                         <p className="text-xs text-on-surface-variant mt-1">Order ID: #{order.id}</p>
                       </div>
-                      <span className={`text-xs font-semibold px-3 py-1 rounded-full ${statusColors[order.status] || statusColors.pending}`}>
+                      <span className={`rounded-md px-2.5 py-1 text-xs font-semibold ${statusColors[order.status] || statusColors.pending}`}>
                         {order.status.toUpperCase()}
                       </span>
                     </div>
 
                     {/* Order Items */}
-                    <div className="mb-4 bg-surface-container-high rounded-lg p-3">
+                    <div className="mb-4 rounded-md border border-outline-variant/60 bg-surface-container-low p-3">
                       <p className="text-xs font-semibold text-on-surface-variant mb-2">Items:</p>
                       <ul className="space-y-1">
                         {order.items && order.items.map((item, idx) => (
@@ -369,7 +410,7 @@ export default function CanteenDashboard() {
                           className={`rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
                             order.status === status
                               ? 'bg-primary text-on-primary cursor-default'
-                              : 'bg-surface-container-high text-on-surface-variant hover:bg-primary-container'
+                              : 'border border-outline-variant bg-white text-on-surface-variant hover:bg-surface-container-low'
                           }`}
                         >
                           {status}
@@ -385,33 +426,36 @@ export default function CanteenDashboard() {
 
         {/* Add Balance */}
         {activeTab === 'balance' && (
-          <section className="rounded-2xl border border-outline-variant/10 bg-surface-container-lowest p-6 shadow-sm max-w-md">
-            <h2 className="text-xl font-bold text-on-surface mb-6">Add Balance to Student</h2>
+          <section className="max-w-lg rounded-lg border border-outline-variant/70 bg-white p-5 sm:p-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-secondary">Student support</p>
+            <h2 className="mb-5 mt-1 font-display text-xl font-semibold text-on-surface">Add balance to student</h2>
             <form onSubmit={handleAddStudentBalance} className="space-y-4">
               <div>
-                <label className="text-sm font-medium text-on-surface-variant">Student Email *</label>
+                <label htmlFor="student-email" className="text-sm font-medium text-on-surface-variant">Student email *</label>
                 <input
+                  id="student-email"
                   type="email"
                   value={studentEmail}
                   onChange={(e) => setStudentEmail(e.target.value)}
                   placeholder="student@example.com"
-                  className="mt-1 w-full rounded-lg border border-outline-variant bg-surface-container-high px-4 py-2 text-on-surface focus:ring-2 focus:ring-primary"
+                  className="mt-1 w-full rounded-md border border-outline-variant bg-white px-3 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                 />
               </div>
               <div>
-                <label className="text-sm font-medium text-on-surface-variant">Amount (रू) *</label>
+                <label htmlFor="student-balance-amount" className="text-sm font-medium text-on-surface-variant">Amount (रू) *</label>
                 <input
+                  id="student-balance-amount"
                   type="number"
                   value={balanceAmount}
                   onChange={(e) => setBalanceAmount(e.target.value)}
                   placeholder="500"
                   step="0.01"
-                  className="mt-1 w-full rounded-lg border border-outline-variant bg-surface-container-high px-4 py-2 text-on-surface focus:ring-2 focus:ring-primary"
+                  className="mt-1 w-full rounded-md border border-outline-variant bg-white px-3 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full rounded-lg bg-primary px-6 py-2 font-semibold text-on-primary hover:bg-primary/90 transition-colors"
+                className="w-full rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary/90"
               >
                 <span className="material-symbols-outlined mr-2 inline">add_circle</span>
                 Add Balance
