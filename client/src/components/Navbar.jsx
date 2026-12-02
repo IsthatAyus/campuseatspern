@@ -128,18 +128,37 @@ export default function Navbar({
         {children}
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-50 grid border-t border-outline-variant/70 bg-white/95 px-2 pb-[env(safe-area-inset-bottom)] pt-2 backdrop-blur md:hidden" style={{ gridTemplateColumns: `repeat(${navItems.filter((item) => item.to).length}, minmax(0, 1fr))` }} aria-label="Mobile navigation">
-        {navItems.filter((item) => item.to).map((item) => (
-          <Link
-            key={item.label}
-            to={item.to}
-            aria-current={activePath === item.to ? 'page' : undefined}
-            className={`flex min-h-14 flex-col items-center justify-center gap-1 rounded-md text-[10px] font-medium ${activePath === item.to ? 'text-primary' : 'text-on-surface-variant'}`}
-          >
-            <span className="material-symbols-outlined text-[21px]">{item.icon}</span>
-            <span>{item.label}</span>
-          </Link>
-        ))}
+      <nav
+        className="fixed inset-x-0 bottom-0 z-50 grid border-t border-outline-variant/70 bg-white/95 px-2 pb-[env(safe-area-inset-bottom)] pt-2 backdrop-blur md:hidden"
+        style={{ gridTemplateColumns: `repeat(${navItems.length}, minmax(0, 1fr))` }}
+        aria-label="Mobile navigation"
+      >
+        {navItems.map((item) => {
+          const className = `flex min-h-14 flex-col items-center justify-center gap-1 rounded-md text-[10px] font-medium ${
+            item.to && activePath === item.to ? 'text-primary' : 'text-on-surface-variant'
+          }`;
+          const content = (
+            <>
+              <span className="material-symbols-outlined text-[21px]">{item.icon}</span>
+              <span>{item.label}</span>
+            </>
+          );
+
+          return item.to ? (
+            <Link
+              key={item.label}
+              to={item.to}
+              aria-current={activePath === item.to ? 'page' : undefined}
+              className={className}
+            >
+              {content}
+            </Link>
+          ) : (
+            <button key={item.label} type="button" onClick={item.onClick} className={className}>
+              {content}
+            </button>
+          );
+        })}
       </nav>
     </div>
   );

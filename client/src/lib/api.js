@@ -195,7 +195,10 @@ export const deleteMenuItem = async (token, id) => {
     method: 'DELETE',
     headers: { 'Authorization': `Bearer ${token}` }
   });
-  if (!res.ok) throw new Error('Failed to delete menu item');
+  if (!res.ok) {
+    const err = await parseResponse(res);
+    throw new Error(err?.error || `Failed to delete menu item (${res.status})`);
+  }
   return parseResponse(res);
 };
 

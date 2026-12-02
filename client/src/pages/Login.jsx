@@ -39,12 +39,7 @@ export default function Login() {
       <main className="relative box-border flex min-h-screen w-full max-w-6xl flex-col overflow-hidden bg-white lg:min-h-[min(860px,calc(100svh-40px))] lg:flex-row lg:rounded-lg">
         {/* Left Section: Hero */}
         <section className="relative hidden flex-1 overflow-hidden bg-[#174534] lg:flex">
-          <img
-            alt="Traditional Nepali Dining"
-            className="absolute inset-0 w-full h-full object-cover"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxHnZtDB99wuQCjCPAtnIajCD28Vogor-97CcTEUoDB4tVGSp7L-mBC1IJ3_WLoXR-s0kFlbr27avP58RZ4u1qVN7FR0S0Y35qHm2vb9kp9Obu-tNmgqzvX8cJ-i5O6efrXWISm6va4-Yd6p5luPJRotcnuwec1olzxsYA4MLphDUgANeZLLk-1dGraQB0xzIX8WtWAXxj6cPZu5JG9X0KmSVo-qaXTzveXb0Lov6tO6DyyPicMW4QYypPkAspiyx-2fO0qiJCpLg"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-transparent to-black/35"></div>
           
           {/* Branding */}
           <div className="absolute bottom-0 left-0 flex h-full w-full flex-col justify-end p-10">
@@ -55,17 +50,17 @@ export default function Login() {
                 </span>
                 <span className="text-xs font-semibold uppercase tracking-[0.16em]">CampusEats · Student dining</span>
               </div>
-              <h1 className="mb-4 max-w-md font-display text-4xl font-semibold leading-tight text-white xl:text-5xl">Authentic Flavors, Every Bite</h1>
-              <p className="mb-7 max-w-md text-base leading-relaxed text-white/85">Premium Himalayan cuisine delivered fresh to your dorm. Fast, fresh, delicious.</p>
+              <h1 className="mb-4 max-w-md font-display text-4xl font-semibold leading-tight text-white xl:text-5xl">Good food, between everything else.</h1>
+              <p className="mb-7 max-w-md text-base leading-relaxed text-white/85">Browse your campus menu, pay with your wallet, and follow each order from the kitchen.</p>
               
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 <div className="rounded-md border border-white/25 bg-white/10 px-4 py-3 backdrop-blur-sm">
-                  <span className="block text-xs text-white/70 font-medium">Momos from</span>
-                  <span className="text-2xl font-bold">NPR 99</span>
+                  <span className="block text-xs font-medium text-white/70">Pay with</span>
+                  <span className="text-lg font-semibold">Campus wallet</span>
                 </div>
                 <div className="rounded-md border border-white/25 bg-white/10 px-4 py-3 backdrop-blur-sm">
-                  <span className="block text-xs text-white/70 font-medium">Free Delivery</span>
-                  <span className="text-xl font-bold">On Orders</span>
+                  <span className="block text-xs font-medium text-white/70">Keep up with</span>
+                  <span className="text-lg font-semibold">Order updates</span>
                 </div>
               </div>
             </div>

@@ -42,7 +42,7 @@ router.get('/menu', auth, canteenOnly, async (req, res) => {
     const result = await pool.query(
       `SELECT id, name, description, price, is_available, created_at
        FROM menu_items
-       WHERE restaurant_id = $1
+       WHERE restaurant_id = $1 AND is_deleted = FALSE
        ORDER BY name`,
       [restaurantId]
     );
@@ -60,6 +60,17 @@ router.post('/menu', auth, canteenOnly, async (req, res) => {
   try {
     const restaurant = await pool.query(`SELECT id FROM restaurants LIMIT 1`);
     const restaurantId = restaurant.rows[0].id;
+
+    const restored = await pool.query(
+      `UPDATE menu_items
+       SET description = $1, price = $2, is_available = TRUE, is_deleted = FALSE
+       WHERE restaurant_id = $3 AND name = $4 AND is_deleted = TRUE
+       RETURNING id, name, description, price, is_available`,
+      [description, price, restaurantId, name]
+    );
+    if (restored.rowCount > 0) {
+      return res.json(restored.rows[0]);
+    }
 
     const result = await pool.query(
       `INSERT INTO menu_items (restaurant_id, name, description, price, is_available)
@@ -82,7 +93,12 @@ router.delete('/menu/:id', auth, canteenOnly, async (req, res) => {
 
   try {
     const result = await pool.query(
-      `DELETE FROM menu_items WHERE id = $1 RETURNING id`,
+      `UPDATE menu_items
+       SET is_deleted = TRUE, is_available = FALSE
+       WHERE id = $1
+         AND restaurant_id = (SELECT id FROM restaurants LIMIT 1)
+         AND is_deleted = FALSE
+       RETURNING id`,
       [id]
     );
     if (result.rowCount === 0) {
@@ -101,7 +117,10 @@ router.patch('/menu/:id/availability', auth, canteenOnly, async (req, res) => {
 
   try {
     const result = await pool.query(
-      `UPDATE menu_items SET is_available = $1 WHERE id = $2 RETURNING *`,
+      `UPDATE menu_items
+       SET is_available = $1
+       WHERE id = $2 AND is_deleted = FALSE
+       RETURNING *`,
       [is_available, id]
     );
     if (result.rowCount === 0) {

@@ -99,26 +99,16 @@ export default function Profile() {
           </button>
         </header>
       }
-      mobileNav={
-        <button
-          onClick={() => navigate('/menu')}
-          className="fixed bottom-20 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-white shadow-lg transition-colors hover:bg-primary/90 md:hidden"
-        >
-          <span className="material-symbols-outlined">person</span>
-        </button>
-      }
-      onOrders={() => navigate('/orders')}
-      onProfile={() => {}}
     >
       <div className="mx-auto max-w-3xl space-y-6 px-5 py-6 sm:px-8 lg:px-10">
         {message.text && (
-          <div className={`rounded-lg p-4 flex items-center gap-3 ${
-            message.type === 'success' ? 'border border-green-200 bg-green-50' : 'border border-error/20 bg-error/10'
+          <div role={message.type === 'error' ? 'alert' : 'status'} className={`flex items-center gap-3 rounded-lg p-4 ${
+            message.type === 'success' ? 'border border-primary/25 bg-primary-container/60' : 'border border-error/20 bg-error-container/50'
           }`}>
-            <span className={`material-symbols-outlined ${message.type === 'success' ? 'text-green-600' : 'text-error'}`}>
+            <span className={`material-symbols-outlined ${message.type === 'success' ? 'text-primary' : 'text-error'}`}>
               {message.type === 'success' ? 'check_circle' : 'error'}
             </span>
-            <p className={`text-sm font-semibold ${message.type === 'success' ? 'text-green-700' : 'text-error'}`}>
+            <p className={`text-sm font-semibold ${message.type === 'success' ? 'text-on-primary-container' : 'text-on-error-container'}`}>
               {message.text}
             </p>
           </div>
@@ -206,9 +196,9 @@ export default function Profile() {
         )}
 
         {/* Activity */}
-        <div className="rounded-2xl border border-outline-variant/10 bg-surface-container-lowest p-8 shadow-md">
-          <h3 className="mb-4 text-lg font-bold text-on-surface flex items-center gap-2">
-            <span className="material-symbols-outlined">history</span>
+        <div className="rounded-lg border border-outline-variant/70 bg-white p-6">
+          <h3 className="mb-4 flex items-center gap-2 font-display text-lg font-semibold text-on-surface">
+            <span className="material-symbols-outlined text-xl">history</span>
             Activity
           </h3>
           <div className="space-y-4">

@@ -145,6 +145,7 @@ router.get('/menu-items', auth, adminOnly, async (req, res) => {
               r.id as restaurant_id, r.name as restaurant_name, m.created_at
        FROM menu_items m
        JOIN restaurants r ON m.restaurant_id = r.id
+       WHERE m.is_deleted = FALSE
        ORDER BY r.name, m.name`
     );
     res.json(result.rows);

@@ -91,7 +91,7 @@ export default function CanteenDashboard() {
       try {
         await deleteMenuItem(token, id);
         setMenu(menu.filter((item) => item.id !== id));
-        setSuccess('Menu item deleted successfully!');
+        setSuccess('Menu item removed from the active menu.');
         setTimeout(() => setSuccess(''), 3000);
       } catch (err) {
         setError(err.message);

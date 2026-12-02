@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS menu_items (
   description TEXT,
   price NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
   is_available BOOLEAN NOT NULL DEFAULT TRUE,
+  is_deleted BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE (canteen_id, name)
 );

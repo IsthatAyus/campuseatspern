@@ -107,17 +107,6 @@ export default function Menu() {
           </div>
         </header>
       }
-      mobileNav={
-        <button
-          onClick={() => navigate('/cart')}
-          aria-label={`Open cart${cartCount ? `, ${cartCount} items` : ''}`}
-          className="fixed bottom-20 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-white shadow-lg transition-colors hover:bg-primary/90 md:hidden"
-        >
-          <span className="material-symbols-outlined">shopping_basket</span>
-        </button>
-      }
-      onOrders={() => navigate('/orders')}
-      onProfile={() => navigate('/profile')}
     >
       {/* Category filter — dynamic from DB */}
       <div className="sticky top-[68px] z-30 flex items-center gap-2 overflow-x-auto whitespace-nowrap border-b border-outline-variant/70 bg-background/95 px-5 py-3 backdrop-blur-sm sm:px-8">
@@ -166,8 +155,8 @@ export default function Menu() {
               className="group overflow-hidden rounded-lg border border-outline-variant/70 bg-white transition-colors hover:border-primary/40"
             >
               {/* Image placeholder — no image field in DB */}
-              <div className="relative flex h-40 items-center justify-center bg-primary-container">
-                <span className="material-symbols-outlined text-6xl text-primary/35">lunch_dining</span>
+              <div className="relative flex h-24 items-center justify-center bg-surface-container-low">
+                <span className="material-symbols-outlined text-4xl text-primary/25" aria-hidden="true">restaurant</span>
                 <span className="absolute right-3 top-3 rounded-md bg-white px-3 py-1 text-sm font-semibold text-primary">
                   रू {parseFloat(item.price).toFixed(0)}
                 </span>

@@ -5,10 +5,9 @@ import path from 'path'
 export default defineConfig({
   plugins: [react()],
   server: {
+    allowedHosts: ['paradigmatical-tentatively-ron.ngrok-free.dev'],
     proxy: {
       '/api': {
-        // When running Vite on the host (npm run dev), `server` hostname won't resolve.
-        // Keep docker usage working by allowing override via env var.
         target: process.env.VITE_API_PROXY_TARGET || 'http://localhost:5000',
         changeOrigin: true
       }

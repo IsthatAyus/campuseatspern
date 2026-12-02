@@ -43,17 +43,17 @@ export default function OrderHistory() {
   const getStatusColor = (status) => {
     switch (status) {
       case 'pending':
-        return 'bg-yellow-100 text-yellow-700';
+        return 'bg-tertiary-container text-on-tertiary-fixed-variant';
       case 'confirmed':
-        return 'bg-blue-100 text-blue-700';
+        return 'bg-primary-container text-on-primary-container';
       case 'preparing':
-        return 'bg-purple-100 text-purple-700';
+        return 'bg-secondary-container text-on-secondary-container';
       case 'ready':
-        return 'bg-green-100 text-green-700';
+        return 'bg-primary text-on-primary';
       case 'completed':
-        return 'bg-green-100 text-green-700';
+        return 'bg-surface-container-high text-on-surface-variant';
       case 'cancelled':
-        return 'bg-red-100 text-red-700';
+        return 'bg-error-container text-on-error-container';
       default:
         return 'bg-surface-container text-on-surface-variant';
     }
@@ -102,33 +102,23 @@ export default function OrderHistory() {
           </div>
         </header>
       }
-      mobileNav={
-        <button
-          onClick={() => navigate('/menu')}
-          className="fixed bottom-20 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-white shadow-lg transition-colors hover:bg-primary/90 md:hidden"
-        >
-          <span className="material-symbols-outlined">receipt_long</span>
-        </button>
-      }
-      onOrders={() => {}}
-      onProfile={() => navigate('/profile')}
     >
       <div className="mx-auto max-w-7xl space-y-6 px-5 py-6 sm:px-8 lg:px-10">
         {showSuccess && (
-          <div className="rounded-lg border border-green-200 bg-green-50 p-4 flex items-center gap-3">
-            <span className="material-symbols-outlined text-green-600">check_circle</span>
-            <p className="text-sm font-semibold text-green-700">Order placed successfully! 🎉</p>
+          <div role="status" className="flex items-center gap-3 rounded-lg border border-primary/25 bg-primary-container/60 p-4">
+            <span className="material-symbols-outlined text-primary">check_circle</span>
+            <p className="text-sm font-semibold text-on-primary-container">Order placed successfully.</p>
           </div>
         )}
 
         {orders.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-outline-variant/30 py-16">
+          <div className="flex flex-col items-center justify-center rounded-lg border border-outline-variant/70 bg-white py-16">
             <span className="material-symbols-outlined text-6xl text-on-surface-variant/30 mb-4">receipt_long</span>
-            <h2 className="text-2xl font-bold text-on-surface mb-2">No orders yet</h2>
+            <h2 className="mb-2 font-display text-2xl font-semibold text-on-surface">No orders yet</h2>
             <p className="text-on-surface-variant mb-6">Start ordering your favorite meals!</p>
             <button
               onClick={() => navigate('/menu')}
-              className="rounded-xl bg-primary px-6 py-3 font-bold text-on-primary transition-all hover:bg-primary/90 active:scale-95"
+              className="rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-colors hover:bg-primary/90"
             >
               Browse Menu
             </button>

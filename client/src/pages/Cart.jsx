@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { getCurrentUser, placeOrder } from '../lib/api';
 import Navbar from '../components/Navbar';
+import { groupCartItemsByRestaurant } from '../lib/cartOrders';
 
 export default function Cart() {
   const { cartItems, updateQuantity, removeFromCart, clearCart, getTotalPrice } = useCart();
@@ -15,6 +16,7 @@ export default function Cart() {
   const total = getTotalPrice();
   const balance = Number(user?.balance ?? 0);
   const canCheckout = balance >= total && cartItems.length > 0;
+  const restaurantCount = new Set(cartItems.map((item) => item.restaurant_id)).size;
 
   useEffect(() => {
     const token = localStorage.getItem('token');
@@ -44,22 +46,29 @@ export default function Cart() {
     setPlacing(true);
     setError('');
 
+    const placedRestaurants = [];
     try {
       const token = localStorage.getItem('token');
-      
-      // Group items by restaurant
-      const items = cartItems.map((item) => ({
-        menu_item_id: parseInt(item.menu_item_id) || 1,
-        quantity: item.quantity,
-        unit_price: item.price,
-      }));
+      const groups = groupCartItemsByRestaurant(cartItems);
+      for (const { restaurantId, items, total: restaurantTotal } of groups) {
+        const orderItems = items.map((item) => ({
+          menu_item_id: item.menu_item_id,
+          quantity: item.quantity,
+          unit_price: item.price,
+        }));
+        await placeOrder(token, restaurantId, orderItems, restaurantTotal);
+        placedRestaurants.push(items[0].restaurant_name || 'a canteen');
+        items.forEach((item) => removeFromCart(item.menu_item_id));
+      }
 
-      await placeOrder(token, 1, items, total);
-      
       clearCart();
       navigate('/orders', { state: { success: true } });
     } catch (err) {
-      setError(err.message || 'Failed to place order');
+      setError(
+        placedRestaurants.length
+          ? `Order placed for ${placedRestaurants.join(', ')}. Remaining items are still in your cart. ${err.message || ''}`
+          : err.message || 'Failed to place order'
+      );
     } finally {
       setPlacing(false);
     }
@@ -89,16 +98,6 @@ export default function Cart() {
           </div>
         </header>
       }
-      mobileNav={
-        <button
-          onClick={() => navigate('/menu')}
-          className="fixed bottom-20 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-white shadow-lg transition-colors hover:bg-primary/90 md:hidden"
-        >
-          <span className="material-symbols-outlined">shopping_bag</span>
-        </button>
-      }
-      onOrders={() => navigate('/orders')}
-      onProfile={() => navigate('/profile')}
     >
       <div className="mx-auto max-w-7xl space-y-7 px-5 py-6 sm:px-8 lg:px-10">
         {error && (
@@ -121,7 +120,12 @@ export default function Cart() {
           </div>
         ) : (
           <div className="grid gap-8 lg:grid-cols-3">
-            <div className="lg:col-span-2 space-y-4">
+            <div className="space-y-5 lg:col-span-2">
+              {restaurantCount > 1 && (
+                <p className="rounded-md border border-outline-variant/70 bg-surface-container-low px-4 py-3 text-sm text-on-surface-variant">
+                  Your cart has items from {restaurantCount} canteens. Each canteen will receive a separate order.
+                </p>
+              )}
               {cartItems.map((item) => (
                 <div
                   key={item.menu_item_id}
@@ -169,7 +173,7 @@ export default function Cart() {
             </div>
 
               <div className="h-fit rounded-lg border border-outline-variant/70 bg-white p-5 lg:sticky lg:top-24">
-              <h3 className="mb-4 text-lg font-bold text-on-surface">Order Summary</h3>
+              <h3 className="mb-4 font-display text-lg font-semibold text-on-surface">Order summary</h3>
 
               <div className="mb-4 space-y-2 border-b border-outline-variant/20 pb-4">
                 <div className="flex justify-between text-sm">

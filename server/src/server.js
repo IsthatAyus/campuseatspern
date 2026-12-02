@@ -1,18 +1,18 @@
 const app = require('./app');
 const { pool } = require('./db');
-// Ensure user columns exist in users table (helps when DB persisted from older schema)
-async function ensureUserColumns() {
+// Ensure columns exist when the database volume predates the current schema.
+async function ensureSchemaColumns() {
   try {
     await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash TEXT");
     await pool.query("ALTER TABLE users ADD COLUMN IF NOT EXISTS balance NUMERIC(10, 2) NOT NULL DEFAULT 0");
+    await pool.query("ALTER TABLE menu_items ADD COLUMN IF NOT EXISTS is_deleted BOOLEAN NOT NULL DEFAULT FALSE");
     console.log('Ensured password_hash column exists');
     console.log('Ensured balance column exists');
+    console.log('Ensured is_deleted column exists');
   } catch (err) {
-    console.error('Error ensuring user columns:', err.message);
+    console.error('Error ensuring schema columns:', err.message);
   }
 }
-
-ensureUserColumns();
 
 const port = process.env.PORT || 5000;
 
@@ -29,4 +29,6 @@ app.get('/db-health', async (req, res) => {
   }
 });
 
-app.listen(port, () => console.log(`Server listening on port ${port}`));
+ensureSchemaColumns().then(() => {
+  app.listen(port, () => console.log(`Server listening on port ${port}`));
+});

@@ -62,6 +62,7 @@ export default function AdminDashboard() {
   const [canteenUsers, setCanteenUsers] = useState([]);
   const [menuItems, setMenuItems]     = useState([]);
   const [tabError, setTabError]       = useState('');
+  const [loadingTab, setLoadingTab]   = useState('');
 
   // Modal state
   const [modal, setModal] = useState(null); // { type, data }
@@ -96,21 +97,28 @@ export default function AdminDashboard() {
     if (activeTab === 'overview') return;
     const token = localStorage.getItem('token');
     if (!token) return;
-    setTabError('');
 
-    const fetch = async () => {
+    const fetchTabData = async () => {
       try {
         if (activeTab === 'students')      setStudents(await getStudents(token));
         else if (activeTab === 'canteen')  setCanteenUsers(await getCanteenUsers(token));
         else if (activeTab === 'menu')     setMenuItems(await getMenuItems(token));
       } catch (err) {
         setTabError(`Failed to load ${activeTab} data: ${err.message}`);
+      } finally {
+        setLoadingTab((current) => current === activeTab ? '' : current);
       }
     };
-    fetch();
+    fetchTabData();
   }, [activeTab]);
 
   const token = localStorage.getItem('token');
+  const selectTab = (tab) => {
+    if (tab === activeTab) return;
+    setTabError('');
+    setLoadingTab(tab === 'overview' ? '' : tab);
+    setActiveTab(tab);
+  };
 
   const openModal = (type, data = {}) => {
     setForm({ ...data });
@@ -268,9 +276,6 @@ export default function AdminDashboard() {
             </div>
           </header>
         }
-        mobileNav={null}
-        onOrders={() => {}}
-        onProfile={() => {}}
       >
         <div className="mx-auto max-w-7xl space-y-6 px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
 
@@ -304,7 +309,7 @@ export default function AdminDashboard() {
               { id: 'canteen', label: 'Canteen Users' },
               { id: 'menu', label: 'Menu Items' },
             ].map(({ id, label }) => (
-              <button key={id} type="button" role="tab" aria-selected={activeTab === id} onClick={() => setActiveTab(id)}
+              <button key={id} type="button" role="tab" aria-selected={activeTab === id} onClick={() => selectTab(id)}
                 className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors focus-visible:outline-primary ${
                   activeTab === id ? 'border-primary text-primary' : 'border-transparent text-on-surface-variant hover:border-outline hover:text-on-surface'
                 }`}
@@ -330,7 +335,7 @@ export default function AdminDashboard() {
                   </thead>
                   <tbody className="divide-y divide-outline-variant/60">
                     {students.length === 0 ? (
-                      <tr><td colSpan="6" className="px-6 py-12 text-center text-sm text-on-surface-variant">No students to show yet.</td></tr>
+                      <tr><td colSpan="6" className="px-6 py-12 text-center text-sm text-on-surface-variant">{loadingTab === 'students' ? 'Loading students…' : tabError ? 'Could not load students.' : 'No students to show yet.'}</td></tr>
                     ) : students.map(s => (
                       <tr key={s.id} className="transition-colors hover:bg-surface-container-low">
                         <td className="px-6 py-4 text-sm font-medium text-on-surface">{s.full_name}</td>
@@ -379,7 +384,7 @@ export default function AdminDashboard() {
                   </thead>
                   <tbody className="divide-y divide-outline-variant/60">
                     {canteenUsers.length === 0 ? (
-                      <tr><td colSpan="5" className="px-6 py-12 text-center text-sm text-on-surface-variant">No canteen users to show yet.</td></tr>
+                      <tr><td colSpan="5" className="px-6 py-12 text-center text-sm text-on-surface-variant">{loadingTab === 'canteen' ? 'Loading canteen users…' : tabError ? 'Could not load canteen users.' : 'No canteen users to show yet.'}</td></tr>
                     ) : canteenUsers.map(u => (
                       <tr key={u.id} className="transition-colors hover:bg-surface-container-low">
                         <td className="px-6 py-4 text-sm font-medium text-on-surface">{u.full_name}</td>
@@ -422,7 +427,7 @@ export default function AdminDashboard() {
                   </thead>
                   <tbody className="divide-y divide-outline-variant/60">
                     {menuItems.length === 0 ? (
-                      <tr><td colSpan="4" className="px-6 py-12 text-center text-sm text-on-surface-variant">No menu items to show yet.</td></tr>
+                      <tr><td colSpan="4" className="px-6 py-12 text-center text-sm text-on-surface-variant">{loadingTab === 'menu' ? 'Loading menu items…' : tabError ? 'Could not load menu items.' : 'No menu items to show yet.'}</td></tr>
                     ) : menuItems.map(item => (
                       <tr key={item.id} className="transition-colors hover:bg-surface-container-low">
                         <td className="px-6 py-4 text-sm font-medium text-on-surface">{item.name}</td>
